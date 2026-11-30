@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: mode === "production" ? 'improved-invention' : '/',
+  base: mode === "production" ? '/improved-invention/' : '/',
   plugins: [
     react(),
     tailwindcss(),
