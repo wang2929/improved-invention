@@ -32,6 +32,7 @@ export default function CreateCardsPage() : React.JSX.Element {
     const saveRecipe = (e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         // Replace spaces with hyphens later
+        // @ts-ignore
         const id = `card:${e.target.elements["title"].value}`
         if (id === "") {
             // Change to user alert. I think I can make this a form warning instead
@@ -49,7 +50,9 @@ export default function CreateCardsPage() : React.JSX.Element {
             return;
         }
         else {
+            // @ts-ignore
             const recipeJson = Card(id, e.target.elements["title"].value, section);
+            // @ts-ignore
             const sectionJson = section.map((x : string) => x.split(":")[0] === "url" ? Url(x, e.target.elements[x].value) : Note(x, e.target.elements[x].value))
             jsonToLocal(recipeJson, sectionJson);
             // Clear everything after

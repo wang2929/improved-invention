@@ -1,5 +1,3 @@
-import { useState } from "react"
-
 export default function SectionCreate(
     id: number, 
     section : Array<string>, 

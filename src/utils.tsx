@@ -29,21 +29,21 @@ export function jsonToLocal(card : ICard, sections : Array<IUrl | INote>) : void
 }
 
 export function localCardToJson(id : string) : ICard {
-    const data : string = localStorage.getItem(id);
+    const data : string = localStorage.getItem(id) || "";
     if (!data) return Card("", "", []); 
     const json = JSON.parse(data)
     return Card(json.id, json.title, json.sections);
 }
 
-export function idToUrl(id : string) : IUrl | undefined {
-    const data : string = localStorage.getItem(id);
+export function idToUrl(id : string) : IUrl {
+    const data : string = localStorage.getItem(id) || "";
     if (!data) return Url("", "not found");
     const json = JSON.parse(data);
     return Url(json.id, json.url);
 }
 
 export function idToNote(id : string) : INote {
-    const data : string = localStorage.getItem(id);
+    const data : string = localStorage.getItem(id) || "";
     if (!data) return Note("", "not found");
     const json = JSON.parse(data);
     return Note(json.id, json.text);
