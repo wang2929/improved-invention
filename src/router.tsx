@@ -4,9 +4,10 @@ import NotFoundPage from "./pages/NotFoundPage";
 import SearchPage from "./pages/SearchPage";
 import ViewCardsPage from "./pages/ViewCardsPage";
 import App from "./App";
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, createHashRouter } from "react-router";
 
-const router = createBrowserRouter(
+const createRouter = import.meta.env.PROD ? createHashRouter : createBrowserRouter;
+const router = createRouter(
     [
         {
             path:'/',
